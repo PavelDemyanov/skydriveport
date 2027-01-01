@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="navy" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#153663"/><stop offset="0.6" stop-color="#091d3a"/><stop offset="1" stop-color="#051126"/></linearGradient>
+<radialGradient id="top" cx=".09" cy=".03" r="1"><stop stop-color="#1572d4" stop-opacity=".85"/><stop offset=".8" stop-color="#0e57db" stop-opacity="0"/></radialGradient>
+<radialGradient id="bottom" cx="1" cy="1" r=".9"><stop stop-color="#009f9b" stop-opacity=".76"/><stop offset=".8" stop-color="#00d1bc" stop-opacity="0"/></radialGradient>
+<linearGradient id="line" x1=".2" y1="0" x2=".95" y2=".97"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#ceecff"/><stop offset="1" stop-color="#6facfc"/></linearGradient>
+<linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="512" x2="512" y1="322" y2="658"><stop stop-color="#dffff6"/><stop offset=".39" stop-color="#57ffe3"/><stop offset="1" stop-color="#04c8d0"/></linearGradient>
+</defs>
+<rect width="1024" height="1024" rx="0" fill="url(#navy)"/>
+<rect width="1024" height="1024" rx="0" fill="url(#top)"/>
+<rect width="1024" height="1024" rx="0" fill="url(#bottom)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="url(#line)" stroke-width="57" d="M403 735H274Q143 735 143 604V361Q143 230 274 230H750Q881 230 881 361V604Q881 735 750 735H621"/>
+<path stroke="url(#wave)" stroke-width="63" d="M280 475V515 M396 418V572 M512 352V776 M628 418V572 M744 475V515"/>
+</g>
+</svg>

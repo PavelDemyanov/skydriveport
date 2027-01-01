@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { createRelay } from './relay.ts';
+const read = (file: string) => readFileSync(new URL('../private/' + file, import.meta.url));
+const port = Number(process.env.PORT ?? 47921);
+const bind = process.env.BIND_ADDRESS ?? '127.0.0.1';
+const tls = process.env.SKYPORT_TLS === '1' ? { cert: read('cert.pem'), key: read('key.pem') } : undefined;
+const token = process.env.RELAY_TOKEN ?? read('token').toString('ascii').trim();
+if (!tls && bind !== '127.0.0.1') throw Error('TLS required');
+const relay = createRelay({token, tls});
+relay.server.listen(port, bind, () => console.log('SkyPort Relay v2 ready'));
+const stop = () => relay.close().then(() => process.exit(0));
+process.on('SIGTERM', stop);
+process.on('SIGINT', stop);

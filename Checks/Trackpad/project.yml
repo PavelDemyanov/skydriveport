@@ -1,0 +1,45 @@
+name: TouchLab
+options:
+  bundleIdPrefix: local.skyportQA
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+    SWIFT_VERSION: '5.0'
+    GENERATE_INFOPLIST_FILE: YES
+    SUPPORTED_PLATFORMS: iphonesimulator
+    TARGETED_DEVICE_FAMILY: '1'
+packages:
+  SkyPort:
+    path: SkyPort
+targets:
+  TestView:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    dependencies:
+      - package: SkyPort
+        product: CallCore
+      - package: SkyPort
+        product: PairKit
+  TouchTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: TestView
+    settings:
+      base:
+        TEST_TARGET_NAME: TestView
+schemes:
+  TouchLab:
+    build:
+      targets:
+        TestView: all
+        TouchTests: [test]
+    test:
+      targets:
+        - TouchTests

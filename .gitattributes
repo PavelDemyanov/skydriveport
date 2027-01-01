@@ -1,0 +1,3 @@
+Vendor/swift-crypto/** linguist-vendored=true
+*.icns binary
+*.png binary

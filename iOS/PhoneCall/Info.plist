@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>ru</string>
+    <key>NSFaceIDUsageDescription</key><string>Подтвердите личность, чтобы подключиться к вашему Mac.</string>
+    <key>NSCameraUsageDescription</key><string>Сканировать одноразовый QR-код на экране вашего Mac.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Передавать вашу речь в Skydive, когда включён микрофон.</string>
+    <key>NSBonjourServices</key><array><string>_skyport-v2._tcp</string></array>
+    <key>NSLocalNetworkUsageDescription</key><string>Найти Mac в сети Wi-Fi для привязки по коду и подключения к рабочему столу.</string>
+</dict>
+</plist>

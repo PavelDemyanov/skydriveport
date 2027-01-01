@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>SkyPort · Сравнение потока</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--teal:#5ef0cf;--muted:#b4c6da;--divider:#24354a;--panel:#132237}
+body{margin:0;background:#08121f;color:#f5faff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(100%,1040px);margin:auto;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(38px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+header,.brand,.controls,.choice,.legend,.note,.key{display:flex;align-items:center}
+header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--divider);gap:10px}
+.brand{font-size:21px;font-weight:730;letter-spacing:-.7px;gap:8px}
+svg{display:block;flex-shrink:0}
+header span,.note,.legend,.foot{color:var(--muted);font-size:14px}
+h1{font-size:clamp(28px,4.4vw,40px);margin:22px 0 6px;font-weight:720;letter-spacing:-.038em;line-height:1.13}
+p{margin:0}
+.intro{color:var(--muted);font-size:17px}
+.controls{flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:21px 0 18px}
+.key{gap:10px;font-size:14px;color:var(--muted);font-weight:550}
+.choice{background:#132237;padding:3px;border-radius:12px;border:1px solid #283d55}
+button{color:#d5e0ed;background:transparent;line-height:1.1;font-family:inherit;font-weight:600;font-size:15px;min-height:36px;border:none;padding:.46em .87em;border-radius:9px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:hover{background:#203751}
+button[aria-pressed=true]{color:#031d1d;background:var(--teal)}
+button:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+.legend{justify-content:space-between;gap:8px;padding:0 2px 9px;font-weight:630;line-height:1.3}
+.legend span:last-child{color:var(--teal)}
+.stage{--split:38%;--size:220%;position:relative;overflow:hidden;width:100%;aspect-ratio:8/5;isolation:isolate;border-radius:16px;border:1px solid #37465b;background:#242a33;user-select:none;-webkit-user-select:none}
+.stage:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+.side{position:absolute;inset:0;pointer-events:none}
+.side img{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:var(--size);height:auto;max-width:none;display:block}
+#newside{clip-path:inset(0 0 0 var(--split))}
+.split{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--teal);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 9px #000b}
+.handle{box-shadow:0 1px 15px #0008;background:var(--teal);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:60px}
+.note{justify-content:center;gap:8px;text-align:center;padding:11px 0 18px}
+details{border-block:1px solid var(--divider);line-height:1.55}
+summary{font-size:16px;cursor:pointer;padding:15px 0;font-weight:620}
+summary::marker{color:var(--teal)}
+details p,.foot{font-size:14px;color:var(--muted);max-width:84ch;line-height:1.6}
+details p{padding:0 0 13px}
+.foot{padding-top:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 16px}
+th,td{font-size:15px;padding:10px 1px;text-align:right;border-bottom:1px solid var(--divider)}
+th{font-weight:600}th:first-child{text-align:left}td:last-child{color:var(--teal);font-weight:660}
+@media(max-width:870px){
+  .controls{justify-content:flex-start;column-gap:18px}.key{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:660px){
+ main{padding:max(15px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ header{padding-bottom:10px}header span{font-size:12px;text-align:right}
+ .brand{font-size:18px}h1{margin-top:17px}.intro{font-size:15px}
+ .controls{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px;margin:14px 0 17px}.key{align-items:center;justify-content:space-between;flex-direction:row;gap:4px}
+ .choice{padding:2px;flex:0 1 58%}button{flex:1;font-size:14px;min-height:38px;padding:6px 12px}
+ .stage{border-radius:11px}.note,.legend{font-size:13px}.note{padding:9px 0 13px}
+ .handle{height:34px;width:34px}.note svg{display:none}
+ td,th{font-size:13px;min-width:60px}td{padding-left:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="29" height="31" viewBox="0 0 32 32" aria-hidden="true"><path stroke="#5ef0cf" stroke-linecap="round" stroke-width="3.3" d="M3 13v6M9 8v16M15 3v26M21 7v18M27 12v8"/></svg>SkyPort</div>
+<span>Рабочий стол через интернет</span>
+</header>
+<h1>Текст на слабой связи</h1>
+<p class="intro">Сравните фон и буквы на одном участке экрана при увеличении 2,2×.</p>
+<div class="controls">
+<div class="key">Канал<div class="choice" role="group" aria-label="Скорость сети" data-key="rate"><button data-value="8500">8,5 КБ/с</button><button data-value="32000">32 КБ/с</button></div></div>
+<div class="key">С начала<div class="choice" role="group" aria-label="Время с начала сеанса" data-key="second"><button data-value="2">2 с</button><button data-value="6">6 с</button><button data-value="12">12 с</button></div></div>
+<div class="key">Масштаб<div class="choice" role="group" aria-label="Масштаб просмотра" data-key="zoom"><button data-value="220">2,2×</button><button data-value="320">3,2×</button></div></div>
+</div>
+<div class="legend"><span>Сборка 20</span><span>Mac 22 · Duo 21</span></div>
+<div class="stage" id="stage">
+<div class="side"><img id="old" alt="Видеокадр сборки 20"></div>
+<div class="side" id="newside"><img id="current" alt="Видео с Mac 22 на Duo 21"></div>
+<div class="split"><div class="handle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#092529" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div></div>
+<input type="range" min="0" max="100" step="1" value="38" id="slider" aria-label="Доля кадра сборки 20 слева">
+</div>
+<div class="note"><svg width="19" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 7h16m-4-4 4 4-4 4M6 3 2 7l4 4"/></svg>Перетащите линию, чтобы сравнить обе сборки.</div>
+<details>
+<summary>Как проходил тест</summary>
+<p>Это искусственный рабочий стол 1536 × 960 с русскими названиями, датами и кодами. В обеих сборках на одной таблице со второй секунды двигается указатель. Показаны последние доступные кадры на выбранный момент. Положение указателя может немного отличаться из-за задержки. Передаваемая область соответствует увеличению 2,2×. Кнопка 3,2× дополнительно увеличивает центр того же кадра.</p>
+<table aria-live="polite">
+<thead><tr><th>На выбранной секунде</th><th>Сборка 20</th><th>Mac 22 · Duo 21</th></tr></thead>
+<tbody><tr><th>Получено к этому моменту</th><td id="size0"></td><td id="size1"></td></tr>
+<tr><th>Совпадение контуров, F1</th><td id="match0"></td><td id="match1"></td></tr></tbody>
+</table>
+<p>F1 показывает, насколько точно сохранились светлые пиксели букв в области таблицы. Единица означает полное совпадение. Этот показатель не измеряет долю прочитанных слов.</p>
+<p>Кадры закодированы и декодированы в VideoToolbox. Скорость ограничена в расчётной модели с задержкой 60 мс в каждую сторону. Учтены полезные данные и расчётная надбавка на упаковку. Трафик сети оператора, служебные сообщения и звук в счётчик не входят. 1 КБ равен 1000 байт.</p>
+</details>
+<p class="foot">На Mac 22 и Duo 21 текст становится чётче сразу по всей видимой области. При 8,5 КБ/с на второй секунде ещё видно только размытое видео. Переключитесь на шестую секунду, чтобы увидеть результат.</p>
+<noscript>Для переключения кадров откройте файл в браузере с включённым JavaScript.</noscript>
+</main>
+<script>
+const frames = /*TEST_FRAMES*/null;
+const state={rate:32000,second:2,zoom:220};
+const byID=id=>document.getElementById(id);
+function split(){
+ const x=byID("slider").value;
+ byID("stage").style.setProperty("--split",x+"%");
+ byID("slider").setAttribute("aria-valuetext",x+"% слева, сборка 20. Справа Mac 22 и Duo 21.");
+}
+function refresh(){
+ document.querySelectorAll(".choice").forEach(group=>{
+  for(const button of group.children)button.setAttribute("aria-pressed",String(+button.dataset.value===state[group.dataset.key]));
+ });
+ byID("stage").style.setProperty("--size",state.zoom+"%");
+ frames.forEach((sets,i)=>{
+  const pick=sets[state.rate][state.second];
+  const image=byID(i ? "current":"old");
+  if(image.getAttribute("src")!==pick.src)image.src=pick.src;
+  byID("size"+i).textContent=pick.kb.toFixed(1).replace(".",",")+" КБ";
+  byID("match"+i).textContent=pick.score.toFixed(2).replace(".",",");
+ });
+}
+byID("slider").addEventListener("input",split);
+document.querySelectorAll(".choice button").forEach(button=>button.addEventListener("click",()=>{
+ state[button.parentElement.dataset.key]=+button.dataset.value;
+ refresh();
+}));
+if(frames){refresh();split();}
+</script>
+</body>
+</html>

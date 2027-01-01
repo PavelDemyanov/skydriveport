@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>SkyPort</string>
+  <key>CFBundleIconFile</key><string>SkyPort.icns</string>
+  <key>CFBundleIdentifier</key><string>org.skydriveport.mac</string>
+  <key>CFBundleDevelopmentRegion</key><string>ru</string>
+  <key>CFBundleName</key><string>SkyPort</string>
+  <key>CFBundleDisplayName</key><string>SkyPort</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleVersion</key><string>22</string>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSBonjourServices</key><array><string>_skyport-v2._tcp</string></array>
+  <key>NSLocalNetworkUsageDescription</key><string>Связать iPhone с Mac по коду и принимать защищённые подключения в локальной сети.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Направить речь с iPhone в виртуальный вход SkyPort Mic на время звонка.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Передавать изображение выбранного экрана и звук Mac на привязанный iPhone.</string>
+</dict>
+</plist>
